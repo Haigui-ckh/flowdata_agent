@@ -1,0 +1,163 @@
+{
+  "nodes": [
+    {
+      "id": "systemInput",
+      "data": {
+        "id": "systemInput",
+        "icon": "StartIcon",
+        "type": "HEAD",
+        "label": "开始",
+        "paramList": [
+          {
+            "sub": [
+              {
+                "fold": false,
+                "name": "count",
+                "type": "Number",
+                "required": true,
+                "schemaId": "3ba8c434-36c0-45a4-980f-0b5d29977312"
+              }
+            ],
+            "fold": false,
+            "name": "days",
+            "type": "Array<Object>",
+            "required": true,
+            "schemaId": "f9690319-e4a4-4da9-a5ab-3b1520248281"
+          }
+        ],
+        "paramType": "json"
+      },
+      "type": "HEAD",
+      "width": 240,
+      "height": 135,
+      "dragging": false,
+      "position": {
+        "x": 53,
+        "y": 80
+      },
+      "selected": true,
+      "positionAbsolute": {
+        "x": 53,
+        "y": 80
+      }
+    },
+    {
+      "id": "TEMPLATE-system",
+      "data": {
+        "id": "TEMPLATE-system",
+        "icon": "EndIcon",
+        "type": "TEMPLATE",
+        "label": "结束",
+        "output": [
+          {
+            "name": "out",
+            "type": "Number",
+            "value": "",
+            "variable": "luxen.total_count",
+            "variableType": "REFERENCE"
+          }
+        ],
+        "outputType": "Object",
+        "isJsonOutput": false,
+        "isStreamingOutput": false
+      },
+      "type": "TEMPLATE",
+      "width": 240,
+      "height": 137,
+      "dragging": false,
+      "position": {
+        "x": 699,
+        "y": 390
+      },
+      "selected": false,
+      "positionAbsolute": {
+        "x": 699,
+        "y": 390
+      }
+    },
+    {
+      "id": "CODE-luxen",
+      "data": {
+        "id": "CODE-luxen",
+        "code": "def handler(params):\n    days = params.get(\"days\")\n    total_counts = sum(item.get(\"count\", 0) for item in days)\n    return {\"total_count\": total_counts}\n",
+        "icon": "CodeIcon",
+        "type": "CODE",
+        "input": [
+          {
+            "fold": false,
+            "name": "days",
+            "type": "String",
+            "required": true,
+            "schemaId": "78247434-e2d4-4608-a95d-e14f5f88049c",
+            "variable": "systemInput.days",
+            "variableType": "REFERENCE"
+          }
+        ],
+        "label": "脚本",
+        "output": [
+          {
+            "fold": false,
+            "name": "total_count",
+            "type": "Number",
+            "value": 0,
+            "required": false,
+            "schemaId": "9bbcd621-ed10-4add-a1b6-f1f2cd0f49e4"
+          }
+        ],
+        "language": "python",
+        "outputName": "luxen",
+        "outputType": "Object",
+        "description": "编写脚本，处理输入变量来生成返回值"
+      },
+      "type": "CODE",
+      "width": 240,
+      "height": 148,
+      "dragging": false,
+      "position": {
+        "x": 512,
+        "y": 235
+      },
+      "selected": false,
+      "positionAbsolute": {
+        "x": 512,
+        "y": 235
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "CODE-luxen-el-right-CODE-luxen-0-TEMPLATE-system-el-left-TEMPLATE-system",
+      "data": {
+        "_hovering": false
+      },
+      "type": "custom",
+      "source": "CODE-luxen",
+      "target": "TEMPLATE-system",
+      "animated": true,
+      "selected": false,
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "sourceIndex": 0,
+      "sourceHandle": "el-right-CODE-luxen-0",
+      "targetHandle": "el-left-TEMPLATE-system"
+    },
+    {
+      "id": "reactflow__edge-systemInputel-right-systemInput-0-CODE-luxenel-left-CODE-luxen",
+      "data": {
+        "_hovering": false
+      },
+      "type": "custom",
+      "source": "systemInput",
+      "target": "CODE-luxen",
+      "animated": true,
+      "selected": false,
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "sourceIndex": 0,
+      "sourceHandle": "el-right-systemInput-0",
+      "targetHandle": "el-left-CODE-luxen"
+    }
+  ]
+}

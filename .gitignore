@@ -47,6 +47,7 @@ ehthumbs.db
 Thumbs.db
 
 # Logs
+logs/
 *.log
 
 # Project specific

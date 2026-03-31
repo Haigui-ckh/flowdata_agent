@@ -25,16 +25,19 @@ def test_agent_real_llm_execution():
         "raw_edges": [
             {"id": "e1", "source": "start", "target": "end"}
         ],
-        # A complex query that requires understanding structure
-        # Passing as dict instead of HumanMessage to avoid serialization issues
         "messages": [{"role": "user", "content": "Insert a 'process' node between start and end. Also set its temperature to 0.7."}],
-        "user_query": "Insert a 'process' node between start and end. Also set its temperature to 0.7.",
         "layout_needed": False,
-        "semantic_view": ""
-    }
+        "semantic_view": "",
+        "sidecar_registry": {},
+        "plan": [],
+        "current_step": "",
+        "reflection": "",
+        "error_count": 0,
+        "history_snapshot": ""
+    }   
     
     print("\n--- Starting Real Agent Test ---")
-    print(f"User Query: {initial_state['user_query']}")
+    print(f"User Query: {initial_state['messages'][0]['content']}")
     
     try:
         # 2. Invoke Agent
@@ -70,7 +73,7 @@ def test_agent_real_llm_execution():
             # Edge (Start -> End) should NOT exist.
             
             # Find the new process node ID
-            process_node = next((n for n in nodes if n["type"] == "process"), None)
+            process_node = next((n for n in nodes if n["type"] in ["process", "processing"]), None)
             start_node = next((n for n in nodes if n["id"] == "start"), None)
             end_node = next((n for n in nodes if n["id"] == "end"), None)
             

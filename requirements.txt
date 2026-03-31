@@ -5,3 +5,5 @@ langchain-core
 networkx
 pydantic
 pytest
+fastapi
+uvicorn
